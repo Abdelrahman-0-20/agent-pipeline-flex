@@ -22,7 +22,24 @@ acp profile  → xiaomi-token-plan-sgp / mimo-v2.6-flash → mimo-v2.6-pro (orig
 local        → local-ollama / deepseek-r1:8b, mimo-7b-rl (loopback, zero cloud cost)
 ```
 
-No bundle files are overwritten — you copy the example rows into `$DSH_HOME/profiles/<profile>/cordis.patch.yml` and restart DSH. Switch profile = switch model. Full original README below.
+No bundle files are overwritten — you copy the example rows into `$DSH_HOME/profiles/<profile>/cordis.patch.yml` and restart DSH. Switch profile = switch model.
+
+## Does it make models better?
+
+No — and that's the point. Flex does not make `mimo-v2.6`, `meta/muse-ember`, or any model smarter. Raw model IQ is unchanged. What it makes better is **how you use them**: cheap model first, strong model only after 2 proven failures, independent verifier before "done", memory across sessions. Better reliability and cost, same brain.
+
+## Verification (`verify.sh` + `DSH_CLI`)
+
+`verify.sh` is an exit-code-0 gate: it runs `dsh --profile web --dump-config` and checks 12 mounts (escalator, relay, think, recall, memory, github, playwright, etc.) plus js-yaml parsing. It needs a real DeepSeek Harness CLI, not the Debian `dsh` (Dancer's shell):
+
+```bash
+export DSH_CLI=/path/to/dsh   # e.g. C:/Users/egyda/AppData/Roaming/npm/dsh.ps1
+./verify.sh                   # must print 13x PASS and exit 0
+```
+
+On Windows the shipped script has CRLF/`pipefail` issues under Git Bash — run the checks natively via `dsh.ps1 --dump-config` or convert line endings (`dos2unix verify.sh`) first. Unit gates (`npm test` in each `dsh-plugin-*`) are the cross-platform proof and all pass (165 tests).
+
+Full original README below.
 
 ---
 
