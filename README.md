@@ -1,4 +1,32 @@
-# mimo-agent-pipeline
+# agent-pipeline-flex
+
+> **Fork of [mimo-agent-pipeline](https://github.com/Abdelrahman-0-20/mimo-agent-pipeline) (MIT) that works with every model** — Xiaomi MiMo, OpenRouter, or local Ollama. Xiaomi defaults stay untouched; OpenRouter/Ollama are additive profile overrides.
+
+## Why this gives real value
+
+Most agent setups guess — cheap model does hard work and fails silently, or an expensive model burns credits on trivial reads. This pipeline measures before it spends:
+
+- **Cheap by default, strong on demand** — `dsh-plugin-mimo-escalator` counts verification rounds (bare `npm test` exit 0). Two failures → escalate to strong model at high effort; two passes → demote back. You pay strong-model price only when proven necessary.
+- **No false "done"** — `dsh-plugin-mimo-relay` runs Planner → Builder → Verifier with independent checks. `ok: true` only when the verifier exits 0, not when the builder *says* it's done.
+- **Deep reasoning on demand** — `dsh-plugin-mimo-think` gives `mimo_think` (read-only second opinion with structured verdict) plus predictive effort boost on hard prompts.
+- **Memory that survives sessions** — `dsh-plugin-mimo-recall` injects prior decisions from the MCP knowledge graph into your prompt, so you don't re-debug yesterday's bug.
+- **Free where possible** — `dsh-plugin-web-search` merges SearXNG + DuckDuckGo in parallel. No DeepSeek balance needed.
+
+All of this now works on **any provider** via profile overrides (`examples/openrouter/`, `config/`), not just Xiaomi names.
+
+## How it works (Flex)
+
+```text
+web profile  → openrouter / meta/muse-ember   (examples/openrouter)
+acp profile  → xiaomi-token-plan-sgp / mimo-v2.6-flash → mimo-v2.6-pro (original defaults)
+local        → local-ollama / deepseek-r1:8b, mimo-7b-rl (loopback, zero cloud cost)
+```
+
+No bundle files are overwritten — you copy the example rows into `$DSH_HOME/profiles/<profile>/cordis.patch.yml` and restart DSH. Switch profile = switch model. Full original README below.
+
+---
+
+# mimo-agent-pipeline (original, MIT)
 
 > An end-to-end **autonomous engineering pipeline** for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): tiered **Xiaomi MiMo** routing with an auto-escalation plugin, persistent MCP memory, independent code review, deterministic verification gates, and self-hosted web search.
 

@@ -1,0 +1,19 @@
+# OpenRouter example — additive override, does not overwrite Xiaomi defaults.
+# Copy these two rows into your profile patch layer (e.g. web/cordis.patch.yml)
+# to run the pipeline on openrouter/meta/muse-ember instead of Xiaomi.
+# Xiaomi defaults in the bundles stay untouched.
+
+- id: mimo-escalator
+  name: dsh-plugin-mimo-escalator
+  config:
+    provider: openrouter
+    baseModel: scaledown/toolcall:free
+    model: meta/muse-ember
+    reasoningEffort: high
+    threshold: 2
+    demoteThreshold: 2
+- id: mimo-think
+  name: dsh-plugin-mimo-think
+  config:
+    thinkModel: meta/muse-ember
+    thinkReasoningEffort: high
